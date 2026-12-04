@@ -1,0 +1,11 @@
+Invoice Number,Invoice Date,Status,Company Name,Product Name,Vendor Name,Subscription ID,Item Type,Start Period,End Period,Term,Quantity,Unit Cost,Cost Total,Currency,Description
+2026-102-004901,2026-11-05,Approved,Acme Dental,Microsoft 365 Business Standard (NCE),Microsoft,sub-acme-m365-01,subscription,2026-11-01,2026-11-30,Annual,32,12.00,384.00,USD,Monthly NCE subscription
+2026-102-004901,2026-11-05,Approved,Acme Dental,SentinelOne Control,SentinelOne,sub-acme-s1-02,subscription,2026-11-01,2026-11-30,Monthly,40,3.50,140.00,USD,Monthly endpoint security subscription
+2026-102-004901,2026-11-05,Approved,Acme Dental,Dropsuite Email Backup,Dropsuite,sub-acme-ds-03,subscription,2026-11-01,2026-11-30,Monthly,34,2.50,85.00,USD,Monthly SaaS backup seats
+2026-102-004910,2026-11-05,Approved,Northstar Legal,Microsoft 365 Copilot,Microsoft,sub-nsl-cop-01,subscription,2026-11-01,2026-11-30,Annual,12,30.00,360.00,USD,Monthly recurring Microsoft 365 Copilot charge
+2026-102-004910,2026-11-05,Approved,Northstar Legal,Microsoft 365 E3 (NCE),Microsoft,sub-nsl-e3-02,subscription,2026-11-01,2026-11-30,Annual,20,36.00,720.00,USD,Monthly NCE E3 licenses
+2026-102-004921,2026-11-05,Approved,Harbor Logistics,Microsoft 365 Business Premium (NCE),Microsoft,sub-hbl-bp-01,subscription,2026-11-01,2026-11-30,Monthly,25,30.36,759.00,USD,Monthly Business Premium licenses - unexpected rate tier adjustment
+2026-102-004921,2026-11-05,Approved,Harbor Logistics,ACH Late Fee,Pax8,,service-charge,2026-11-01,2026-11-30,One-Time,1,75.00,75.00,USD,Late Fee - ACH AutoPay processing error
+2026-102-004924,2026-11-05,Approved,MSP Master (Partner),Microsoft Azure Plan,Microsoft,sub-hbl-az-09,subscription,2026-10-01,2026-10-31,Monthly,1,224.00,224.00,USD,End Customer: Harbor Logistics | Azure consumption usage
+2026-102-004930,2026-11-05,Approved,Summit Clinic,Proofpoint Essentials Advanced,Proofpoint,sub-smc-pp-02,subscription,2026-11-01,2026-11-30,Monthly,50,3.20,160.00,USD,Email security seats
+2026-102-004930,2026-11-05,Approved,Summit Clinic,Acronis Cyber Protect Cloud,Acronis,sub-smc-ac-03,subscription,2026-11-01,2026-11-30,Monthly,1,145.00,145.00,USD,Cloud backup storage pool

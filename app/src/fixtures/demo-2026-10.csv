@@ -1,0 +1,15 @@
+Invoice Number,Invoice Date,Status,Company Name,Product Name,Vendor Name,Subscription ID,Item Type,Start Period,End Period,Term,Quantity,Unit Cost,Cost Total,Currency,Description
+2026-102-004511,2026-10-05,Approved,Acme Dental,Microsoft 365 Business Standard (NCE),Microsoft,sub-acme-m365-01,invoice-credit,2026-09-01,2026-09-30,Annual,-35,12.00,-420.00,USD,Credit Memo for Invoice 2026-102-004110
+2026-102-004512,2026-10-05,Approved,Acme Dental,Microsoft 365 Business Standard (NCE),Microsoft,sub-acme-m365-01,prorate,2026-09-01,2026-09-30,Annual,32,12.00,384.00,USD,Rebill of Invoice 2026-102-004110 (corrected 32 seats)
+2026-102-004513,2026-10-05,Approved,Acme Dental,Microsoft 365 Business Standard (NCE),Microsoft,sub-acme-m365-01,subscription,2026-10-01,2026-10-31,Annual,32,12.00,384.00,USD,Monthly NCE subscription
+2026-102-004513,2026-10-05,Approved,Acme Dental,SentinelOne Control,SentinelOne,sub-acme-s1-02,subscription,2026-10-01,2026-10-31,Monthly,40,3.50,140.00,USD,Monthly endpoint security subscription
+2026-102-004513,2026-10-05,Approved,Acme Dental,Dropsuite Email Backup,Dropsuite,sub-acme-ds-03,subscription,2026-10-01,2026-10-31,Monthly,34,2.50,85.00,USD,Monthly SaaS backup seats
+2026-102-004514,2026-10-05,Approved,Acme Dental,Dropsuite Email Backup,Dropsuite,,service-credit,2026-09-01,2026-09-30,Monthly,-1,85.00,-85.00,USD,Partner billing adjustment - backup credit
+2026-102-004514,2026-10-05,Approved,Acme Dental,Dropsuite Email Backup,Dropsuite,,service-credit,2026-09-01,2026-09-30,Monthly,-1,85.00,-85.00,USD,Partner billing adjustment - backup credit
+2026-102-004520,2026-10-05,Approved,Northstar Legal,Microsoft 365 Copilot,Microsoft,sub-nsl-cop-01,service-credit,2026-09-01,2026-09-30,Annual,-12,30.00,-360.00,USD,Credit approved per Ticket #PX-88241 (12-mo free Copilot promo)
+2026-102-004520,2026-10-05,Approved,Northstar Legal,Microsoft 365 E3 (NCE),Microsoft,sub-nsl-e3-02,subscription,2026-10-01,2026-10-31,Annual,20,36.00,720.00,USD,Monthly NCE E3 licenses
+2026-102-004526,2026-10-05,Approved,Harbor Logistics,Microsoft 365 Business Premium (NCE),Microsoft,sub-hbl-bp-01,subscription,2026-10-01,2026-10-31,Monthly,25,22.00,550.00,USD,Monthly Business Premium licenses
+2026-102-004528,2026-10-05,Approved,MSP Master (Partner),Microsoft Azure Plan,Microsoft,sub-hbl-az-09,subscription,2026-09-01,2026-09-30,Monthly,1,218.00,218.00,USD,End Customer: Harbor Logistics | Azure consumption usage
+2026-102-004531,2026-10-05,Approved,Summit Clinic,Exchange Online Plan 2 (NCE),Microsoft,sub-smc-exo-01,service-credit,2026-09-01,2026-09-30,Monthly,-32,10.00,-320.00,USD,Partial credit applied for Ticket #PX-88109 (32 of 50 seats)
+2026-102-004531,2026-10-05,Approved,Summit Clinic,Proofpoint Essentials Advanced,Proofpoint,sub-smc-pp-02,subscription,2026-10-01,2026-10-31,Monthly,50,3.20,160.00,USD,Email security seats
+2026-102-004531,2026-10-05,Approved,Summit Clinic,Acronis Cyber Protect Cloud,Acronis,sub-smc-ac-03,subscription,2026-10-01,2026-10-31,Monthly,1,145.00,145.00,USD,Cloud backup storage pool
