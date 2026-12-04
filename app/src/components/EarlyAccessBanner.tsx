@@ -6,6 +6,9 @@ import {
   type EarlyAccessSubmission,
 } from '../storage';
 
+const WEB3FORMS_KEY = (
+  import.meta.env.VITE_WEB3FORMS_KEY as string | undefined
+)?.trim();
 const EARLY_ACCESS_ENDPOINT = (
   import.meta.env.VITE_EARLY_ACCESS_ENDPOINT as string | undefined
 )?.trim();
@@ -66,7 +69,25 @@ export const EarlyAccessBanner: React.FC = () => {
     setStatusMessage('');
 
     try {
-      if (EARLY_ACCESS_ENDPOINT) {
+      if (WEB3FORMS_KEY) {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject: 'Pax8 Credit Guard — Stage 1 API Beta Early Access',
+            from_name: 'Pax8 Credit Guard Waitlist',
+            ...payload,
+          }),
+        });
+        const data = (await res.json().catch(() => null)) as { success?: boolean } | null;
+        if (!res.ok || data?.success === false) {
+          throw new Error(`Web3Forms error (${res.status})`);
+        }
+        setStatusMessage(
+          'Request submitted! We will reach out when read-only Pax8 API beta opens.',
+        );
+      } else if (EARLY_ACCESS_ENDPOINT) {
         const res = await fetch(EARLY_ACCESS_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -170,7 +191,7 @@ export const EarlyAccessBanner: React.FC = () => {
                     Open Waitlist Form
                   </a>
                 )}
-                {WAITLIST_EMAIL && !EARLY_ACCESS_ENDPOINT && !EARLY_ACCESS_FORM_URL && (
+                {WAITLIST_EMAIL && !WEB3FORMS_KEY && !EARLY_ACCESS_ENDPOINT && !EARLY_ACCESS_FORM_URL && (
                   <a
                     href={buildMailtoUrl(WAITLIST_EMAIL, saved)}
                     className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-400"
