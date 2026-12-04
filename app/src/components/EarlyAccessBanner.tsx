@@ -6,9 +6,10 @@ import {
   type EarlyAccessSubmission,
 } from '../storage';
 
+const DEFAULT_WEB3FORMS_KEY = 'eafc7ab1-d6ac-4c1f-85e8-9d1bac5bbadf';
 const WEB3FORMS_KEY = (
-  import.meta.env.VITE_WEB3FORMS_KEY as string | undefined
-)?.trim();
+  (import.meta.env.VITE_WEB3FORMS_KEY as string | undefined) ?? DEFAULT_WEB3FORMS_KEY
+).trim();
 const EARLY_ACCESS_ENDPOINT = (
   import.meta.env.VITE_EARLY_ACCESS_ENDPOINT as string | undefined
 )?.trim();
