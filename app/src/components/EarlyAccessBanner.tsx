@@ -1,14 +1,43 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Copy, Lock, Mail, Sparkles } from 'lucide-react';
+import { CheckCircle2, Copy, ExternalLink, Lock, Mail, Sparkles } from 'lucide-react';
 import {
   loadEarlyAccess,
   saveEarlyAccess,
   type EarlyAccessSubmission,
 } from '../storage';
 
-const EARLY_ACCESS_ENDPOINT = import.meta.env.VITE_EARLY_ACCESS_ENDPOINT as
-  | string
-  | undefined;
+const EARLY_ACCESS_ENDPOINT = (
+  import.meta.env.VITE_EARLY_ACCESS_ENDPOINT as string | undefined
+)?.trim();
+const EARLY_ACCESS_FORM_URL = (
+  import.meta.env.VITE_EARLY_ACCESS_FORM_URL as string | undefined
+)?.trim();
+const WAITLIST_EMAIL = (
+  import.meta.env.VITE_WAITLIST_EMAIL as string | undefined
+)?.trim();
+
+function buildPrefilledFormUrl(baseUrl: string, payload: EarlyAccessSubmission): string {
+  try {
+    const url = new URL(baseUrl);
+    url.searchParams.set('email', payload.email);
+    url.searchParams.set('monthlyHours', payload.monthlyHours);
+    url.searchParams.set('willingness', payload.willingness);
+    return url.toString();
+  } catch {
+    return baseUrl;
+  }
+}
+
+function buildMailtoUrl(to: string, payload: EarlyAccessSubmission): string {
+  const subject = encodeURIComponent('Pax8 Credit Guard — Stage 1 API Beta Early Access');
+  const body = encodeURIComponent(
+    `Hi,\n\nI'd like to reserve a $29/mo founding MSP spot for the read-only Pax8 API auto-sync beta.\n\n` +
+      `Work Email: ${payload.email}\n` +
+      `Monthly Pax8 Audit Time: ${payload.monthlyHours}\n` +
+      `Interest ($59/mo, $29 early bird): ${payload.willingness}\n`,
+  );
+  return `mailto:${to}?subject=${subject}&body=${body}`;
+}
 
 export const EarlyAccessBanner: React.FC = () => {
   const [saved, setSaved] = useState<EarlyAccessSubmission | null>(() => loadEarlyAccess());
@@ -38,12 +67,22 @@ export const EarlyAccessBanner: React.FC = () => {
 
     try {
       if (EARLY_ACCESS_ENDPOINT) {
-        await fetch(EARLY_ACCESS_ENDPOINT, {
+        const res = await fetch(EARLY_ACCESS_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify(payload),
         });
-        setStatusMessage('Request submitted! We will reach out when read-only Pax8 API beta opens.');
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        setStatusMessage(
+          'Request submitted! We will reach out when read-only Pax8 API beta opens.',
+        );
+      } else if (EARLY_ACCESS_FORM_URL) {
+        window.open(buildPrefilledFormUrl(EARLY_ACCESS_FORM_URL, payload), '_blank', 'noopener');
+        setStatusMessage(
+          'Opened external waitlist form in a new tab with your details pre-filled (zero invoice data included).',
+        );
       } else {
         setStatusMessage(
           'Saved locally in your browser (no external endpoint configured — zero network calls made).',
@@ -55,7 +94,7 @@ export const EarlyAccessBanner: React.FC = () => {
       saveEarlyAccess(payload);
       setSaved(payload);
       setStatusMessage(
-        'Saved locally. Network submission failed — you can copy the waitlist note below.',
+        'Saved locally. Network submission failed — you can copy or email the waitlist note below.',
       );
     } finally {
       setSubmitting(false);
@@ -120,6 +159,26 @@ export const EarlyAccessBanner: React.FC = () => {
               </div>
               {statusMessage && <p className="text-xs text-emerald-200/90">{statusMessage}</p>}
               <div className="flex flex-wrap gap-2 pt-1">
+                {EARLY_ACCESS_FORM_URL && (
+                  <a
+                    href={buildPrefilledFormUrl(EARLY_ACCESS_FORM_URL, saved)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-400"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" />
+                    Open Waitlist Form
+                  </a>
+                )}
+                {WAITLIST_EMAIL && !EARLY_ACCESS_ENDPOINT && !EARLY_ACCESS_FORM_URL && (
+                  <a
+                    href={buildMailtoUrl(WAITLIST_EMAIL, saved)}
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-400"
+                  >
+                    <Mail className="h-3.5 w-3.5" />
+                    Send via Email
+                  </a>
+                )}
                 <button
                   type="button"
                   onClick={handleCopySubmission}
