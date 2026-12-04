@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "installCommand": "npm --prefix app ci",
-  "buildCommand": "npm --prefix app run build",
+  "installCommand": "cd app && npm ci",
+  "buildCommand": "cd app && npm run build",
   "outputDirectory": "app/dist",
   "rewrites": [
     {
